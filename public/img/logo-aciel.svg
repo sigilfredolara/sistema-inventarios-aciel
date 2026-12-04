@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50" width="180" height="50">
+  <rect width="180" height="50" rx="6" fill="#0C2135"/>
+  <text x="12" y="32" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="20" fill="#FFFFFF">ACIEL</text>
+  <rect x="95" y="10" width="3" height="30" rx="1.5" fill="#00A8C3"/>
+  <text x="105" y="22" font-family="Arial,Helvetica,sans-serif" font-weight="600" font-size="9" fill="#73D4E4">INVENTARIO</text>
+  <text x="105" y="35" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="8" fill="#C8D2D7">DE EQUIPOS</text>
+</svg>
