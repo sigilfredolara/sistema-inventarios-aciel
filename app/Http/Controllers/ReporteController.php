@@ -2,15 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\EstadoActivo;
 use App\Models\Activo;
 use App\Models\Asignacion;
 use App\Models\AuditoriaLog;
 use App\Models\Empleado;
 use App\Models\Mantenimiento;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReporteController extends Controller
@@ -27,7 +29,7 @@ class ReporteController extends Controller
         $archivo = Str::slug($titulo).'_'.now()->format('Ymd_His');
 
         if (class_exists('\PhpOffice\PhpSpreadsheet\Spreadsheet')) {
-            $hoja = new \PhpOffice\PhpSpreadsheet\Spreadsheet;
+            $hoja = new Spreadsheet;
             $activa = $hoja->getActiveSheet();
             $activa->setTitle(Str::limit($titulo, 31, ''));
             $activa->fromArray($encabezados, null, 'A1');
@@ -42,7 +44,7 @@ class ReporteController extends Controller
             $activa->getStyle('A1:'.$ultimaColumna.'1')->getFont()->setBold(true);
             $activa->freezePane('A2');
 
-            $escritor = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($hoja);
+            $escritor = new Xlsx($hoja);
 
             return response()->streamDownload(
                 fn () => $escritor->save('php://output'),
@@ -74,7 +76,7 @@ class ReporteController extends Controller
         $asignacion->load(['activo.tipo', 'empleado.area', 'empleado.cargo', 'empleado.sede', 'usuarioAsigna']);
 
         if (class_exists('\Barryvdh\DomPDF\Facade\Pdf')) {
-            return \Barryvdh\DomPDF\Facade\Pdf::loadView('reportes.asignacion-pdf', compact('asignacion'))
+            return Pdf::loadView('reportes.asignacion-pdf', compact('asignacion'))
                 ->setPaper('letter')
                 ->download('acta_asignacion_'.$asignacion->id.'.pdf');
         }
@@ -88,7 +90,7 @@ class ReporteController extends Controller
         $archivo = Str::slug($titulo).'_'.now()->format('Ymd_His');
 
         if (class_exists('\Barryvdh\DomPDF\Facade\Pdf')) {
-            return \Barryvdh\DomPDF\Facade\Pdf::loadView('reportes.pdf', [
+            return Pdf::loadView('reportes.pdf', [
                 'titulo' => $titulo,
                 'encabezados' => $encabezados,
                 'filas' => $filas,

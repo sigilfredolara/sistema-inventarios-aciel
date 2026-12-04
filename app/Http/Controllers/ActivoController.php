@@ -16,8 +16,17 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
+/**
+ * Controlador del modulo de activos (CRUD, fotografias y auditoria).
+ *
+ * <p>Gestiona el listado con filtros, alta, consulta, edicion, baja logica
+ * y gestion de fotografias de los activos, aplicando validacion, control
+ * de acceso por perfil (middleware) y registro de auditoria. Las operaciones
+ * de escritura son POST/PUT/DELETE y las de consulta GET.</p>
+ */
 class ActivoController extends Controller
 {
+    /** Lista activos activos con busqueda, filtros por estado/tipo/sede y paginacion. */
     public function index(Request $request): View
     {
         $busqueda = trim((string) $request->query('buscar', ''));

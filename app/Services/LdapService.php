@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use LDAP\Connection;
+
 class LdapService
 {
     public function habilitado(): bool
@@ -96,7 +98,7 @@ class LdapService
     }
 
     /**
-     * @return \LDAP\Connection|false
+     * @return Connection|false
      */
     private function conectar()
     {
