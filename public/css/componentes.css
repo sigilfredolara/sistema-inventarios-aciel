@@ -348,3 +348,32 @@
   .dona { width: 160px; height: 160px; }
   .dona-centro { width: 100px; height: 100px; }
 }
+
+/* ===== Adaptacion a movil / celular (sin JavaScript) - GA8-220501096-AA2-EV01 ===== */
+@media (max-width: 767.98px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; }
+  .navbar-aciel { flex-wrap: wrap; gap: .35rem; padding-top: .4rem; padding-bottom: .4rem; }
+  .navbar-aciel .navbar-brand { font-size: .95rem; }
+  .nav-aciel-inner { width: 100%; flex-direction: column; align-items: stretch; gap: .35rem; }
+  .nav-aciel-links { width: 100%; flex-wrap: wrap; gap: .25rem; }
+  .nav-aciel-links > a, .nav-aciel-links summary { padding: .3rem .55rem; }
+  .nav-submenu, .nav-submenu-right { max-width: 100%; }
+  .nav-usuario { margin-left: 0; width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+  .barra-titulo h1, h1 { font-size: 1.25rem; }
+  main, .container-fluid { padding-left: .6rem; padding-right: .6rem; }
+  .table-responsive { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { font-size: .8rem; }
+  table th, table td { white-space: nowrap; }
+  .form-control, .form-select, input, select, textarea, button, .btn { max-width: 100%; }
+  form { width: 100%; }
+  img, svg, video { max-width: 100%; height: auto; }
+  .card-body { padding: .8rem; }
+  .d-flex { flex-wrap: wrap; }
+  .kpi-grid, .grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 480px) {
+  .navbar-aciel .navbar-brand span { display: none; }
+  table { font-size: .72rem; }
+  h1, .barra-titulo h1 { font-size: 1.1rem; }
+}
